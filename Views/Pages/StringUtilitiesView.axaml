@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
+             x:Class="DEV_TOOLS.Views.Pages.StringUtilitiesView"
+             x:DataType="pages:StringUtilitiesViewModel">
+
+    <ScrollViewer Padding="32,28">
+        <StackPanel Spacing="20">
+            <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Title}"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource AppTextPrimaryBrush}" />
+                <TextBlock Text="{Binding Description}"
+                           FontSize="13"
+                           Foreground="{DynamicResource AppTextSecondaryBrush}" />
+            </StackPanel>
+
+            <!-- 转换按钮组 -->
+            <StackPanel Spacing="10">
+                <TextBlock Text="转换"
+                           FontSize="13"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                <WrapPanel Orientation="Horizontal">
+                    <Button Content="小写转换 (lower case)" Command="{Binding ToLowerCommand}" Margin="0,0,8,8" />
+                    <Button Content="大写转换 (UPPER CASE)" Command="{Binding ToUpperCommand}" Margin="0,0,8,8" />
+                    <Button Content="驼峰命名 (camelCase)" Command="{Binding ToCamelCaseCommand}" Margin="0,0,8,8" />
+                    <Button Content="帕斯卡命名 (PascalCase)" Command="{Binding ToPascalCaseCommand}" Margin="0,0,8,8" />
+                    <Button Content="蛇形命名 (snake_case)" Command="{Binding ToSnakeCaseCommand}" Margin="0,0,8,8" />
+                    <Button Content="常量大写 (CONSTANT_CASE)" Command="{Binding ToConstantCaseCommand}" Margin="0,0,8,8" />
+                    <Button Content="短横线命名 (kebab-case)" Command="{Binding ToKebabCaseCommand}" Margin="0,0,8,8" />
+                </WrapPanel>
+            </StackPanel>
+
+            <!-- 输入区 + 统计卡片 -->
+            <Grid ColumnDefinitions="*,220" ColumnSpacing="16">
+                <StackPanel Grid.Column="0" Spacing="8">
+                    <DockPanel>
+                        <TextBlock Text="字符串"
+                                   VerticalAlignment="Center"
+                                   FontSize="13"
+                                   FontWeight="Medium"
+                                   Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                        <Button Content="清空"
+                                Command="{Binding ClearCommand}"
+                                HorizontalAlignment="Right"
+                                DockPanel.Dock="Right" />
+                    </DockPanel>
+
+                    <TextBox Text="{Binding InputText}"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             MinHeight="280"
+                             FontFamily="Cascadia Code, Consolas, monospace"
+                             FontSize="14"
+                             Background="{DynamicResource AppInputBrush}"
+                             BorderBrush="{DynamicResource AppBorderBrush}"
+                             CornerRadius="6"
+                             Padding="12" />
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Background="{DynamicResource AppCardBrush}"
+                        BorderBrush="{DynamicResource AppBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16"
+                        VerticalAlignment="Top"
+                        Margin="0,30,0,0">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="统计"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AppTextPrimaryBrush}" />
+
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="字符数" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CharacterCount}" FontWeight="SemiBold" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="单词数" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding WordCount}" FontWeight="SemiBold" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="行数" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding LineCount}" FontWeight="SemiBold" />
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="字节数 (UTF-8)" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ByteCount}" FontWeight="SemiBold" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

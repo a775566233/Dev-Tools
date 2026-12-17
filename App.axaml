@@ -1,0 +1,122 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pagesVm="using:DEV_TOOLS.ViewModels.Pages"
+             xmlns:pagesView="using:DEV_TOOLS.Views.Pages"
+             x:Class="DEV_TOOLS.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppSidebarBrush" Color="#1B1F28" />
+                    <SolidColorBrush x:Key="AppContentBrush" Color="#242832" />
+                    <SolidColorBrush x:Key="AppCardBrush" Color="#2C313D" />
+                    <SolidColorBrush x:Key="AppCardHoverBrush" Color="#343A49" />
+                    <SolidColorBrush x:Key="AppBorderBrush" Color="#343946" />
+                    <SolidColorBrush x:Key="AppNavHoverBrush" Color="#272C38" />
+                    <SolidColorBrush x:Key="AppNavSelectedBrush" Color="#2E3444" />
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="#7C6BF0" />
+                    <SolidColorBrush x:Key="AppTextPrimaryBrush" Color="#F0F2F5" />
+                    <SolidColorBrush x:Key="AppTextSecondaryBrush" Color="#9BA3B4" />
+                    <SolidColorBrush x:Key="AppInputBrush" Color="#1E222B" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppSidebarBrush" Color="#F3F5F9" />
+                    <SolidColorBrush x:Key="AppContentBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AppCardBrush" Color="#F7F8FA" />
+                    <SolidColorBrush x:Key="AppCardHoverBrush" Color="#ECEFF5" />
+                    <SolidColorBrush x:Key="AppBorderBrush" Color="#E2E6EE" />
+                    <SolidColorBrush x:Key="AppNavHoverBrush" Color="#E8ECF4" />
+                    <SolidColorBrush x:Key="AppNavSelectedBrush" Color="#DFE6F7" />
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="#5B4CE6" />
+                    <SolidColorBrush x:Key="AppTextPrimaryBrush" Color="#1A1D24" />
+                    <SolidColorBrush x:Key="AppTextSecondaryBrush" Color="#5C6578" />
+                    <SolidColorBrush x:Key="AppInputBrush" Color="#FFFFFF" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.DataTemplates>
+        <DataTemplate DataType="{x:Type pagesVm:AllToolsViewModel}">
+            <pagesView:AllToolsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pagesVm:StringUtilitiesViewModel}">
+            <pagesView:StringUtilitiesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pagesVm:TimestampConverterViewModel}">
+            <pagesView:TimestampConverterView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pagesVm:Base64ViewModel}">
+            <pagesView:Base64View />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pagesVm:JsonFormatterViewModel}">
+            <pagesView:JsonFormatterView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pagesVm:PlaceholderToolViewModel}">
+            <pagesView:PlaceholderToolView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pagesVm:SettingsViewModel}">
+            <pagesView:SettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pagesVm:SerializationBridgeViewModel}">
+            <pagesView:SerializationBridgeView />
+        </DataTemplate>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+
+        <!-- 侧边栏菜单按钮 -->
+        <Style Selector="Button.nav-item">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.nav-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppNavHoverBrush}" />
+        </Style>
+        <Style Selector="Button.nav-item:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppNavSelectedBrush}" />
+        </Style>
+        <Style Selector="Button.nav-item.selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppNavSelectedBrush}" />
+        </Style>
+
+        <!-- 折叠/展开侧边栏按钮 -->
+        <Style Selector="Button.icon-btn">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.icon-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppNavHoverBrush}" />
+        </Style>
+
+        <!-- 工具卡片按钮 -->
+        <Style Selector="Button.tool-card">
+            <Setter Property="Background" Value="{DynamicResource AppCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.tool-card:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppCardHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AppAccentBrush}" />
+        </Style>
+    </Application.Styles>
+</Application>

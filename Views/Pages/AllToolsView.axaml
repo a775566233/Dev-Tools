@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DEV_TOOLS.ViewModels"
+             xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
+             x:Class="DEV_TOOLS.Views.Pages.AllToolsView"
+             x:DataType="pages:AllToolsViewModel">
+
+    <ScrollViewer Padding="32,28">
+        <StackPanel Spacing="24">
+            <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Title}"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource AppTextPrimaryBrush}" />
+                <TextBlock Text="{Binding Description}"
+                           FontSize="13"
+                           Foreground="{DynamicResource AppTextSecondaryBrush}" />
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding Tools}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NavigationItemViewModel">
+                        <Button Classes="tool-card"
+                                Command="{Binding ActivateCommand}"
+                                Width="230"
+                                Height="132"
+                                Margin="0,0,16,16"
+                                Padding="18"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch">
+                            <Grid RowDefinitions="Auto,Auto,*">
+                                <Border Grid.Row="0"
+                                        Width="36"
+                                        Height="36"
+                                        CornerRadius="8"
+                                        HorizontalAlignment="Left"
+                                        Background="{DynamicResource AppNavSelectedBrush}">
+                                    <PathIcon Data="{Binding Icon}"
+                                              Width="18"
+                                              Height="18"
+                                              Foreground="{DynamicResource AppAccentBrush}" />
+                                </Border>
+
+                                <TextBlock Grid.Row="1"
+                                           Text="{Binding Title}"
+                                           Margin="0,12,0,4"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AppTextPrimaryBrush}" />
+
+                                <TextBlock Grid.Row="2"
+                                           Text="{Binding Description}"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis"
+                                           Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="App.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Controls/CodeEditor.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/MainWindow.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/AllToolsView.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/Base64View.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/JsonFormatterView.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/PlaceholderToolView.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/SerializationBridgeView.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/SettingsView.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/StringUtilitiesView.axaml" value="DEV TOOLS.csproj" />
+        <entry key="Views/Pages/TimestampConverterView.axaml" value="DEV TOOLS.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

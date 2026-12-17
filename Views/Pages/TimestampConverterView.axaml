@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
+             x:Class="DEV_TOOLS.Views.Pages.TimestampConverterView"
+             x:DataType="pages:TimestampConverterViewModel">
+
+    <ScrollViewer Padding="32,28">
+        <StackPanel Spacing="20" MaxWidth="720" HorizontalAlignment="Left">
+            <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Title}"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource AppTextPrimaryBrush}" />
+                <TextBlock Text="{Binding Description}"
+                           FontSize="13"
+                           Foreground="{DynamicResource AppTextSecondaryBrush}" />
+            </StackPanel>
+
+            <Border Background="{DynamicResource AppCardBrush}"
+                    BorderBrush="{DynamicResource AppBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+                <StackPanel Spacing="16">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Unix 时间戳（秒 / 毫秒）"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding UnixSecondsText}"
+                                     Background="{DynamicResource AppInputBrush}"
+                                     BorderBrush="{DynamicResource AppBorderBrush}" />
+                            <Button Grid.Column="1" Content="转换" Command="{Binding ConvertFromUnixCommand}" />
+                            <Button Grid.Column="2" Content="当前时间" Command="{Binding SetNowCommand}" />
+                        </Grid>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <StackPanel Grid.Column="0" Spacing="6">
+                            <TextBlock Text="本地时间" FontSize="12" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                            <TextBox Text="{Binding LocalTimeText}" IsReadOnly="True" Background="{DynamicResource AppInputBrush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Text="UTC 时间" FontSize="12" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                            <TextBox Text="{Binding UtcTimeText}" IsReadOnly="True" Background="{DynamicResource AppInputBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="{Binding StatusMessage}"
+                               FontSize="12"
+                               Foreground="{DynamicResource AppAccentBrush}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

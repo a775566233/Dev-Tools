@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
+             x:Class="DEV_TOOLS.Views.Pages.Base64View"
+             x:DataType="pages:Base64ViewModel">
+
+    <ScrollViewer Padding="32,28">
+        <StackPanel Spacing="20">
+            <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Title}"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource AppTextPrimaryBrush}" />
+                <TextBlock Text="{Binding Description}"
+                           FontSize="13"
+                           Foreground="{DynamicResource AppTextSecondaryBrush}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="编码为 Base64 ↓" Command="{Binding EncodeCommand}" />
+                <Button Content="解码为明文 ↑" Command="{Binding DecodeCommand}" />
+                <TextBlock Text="{Binding ErrorMessage}"
+                           VerticalAlignment="Center"
+                           Foreground="#F87171"
+                           FontSize="13" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="原始文本" FontSize="13" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                <TextBox Text="{Binding PlainText}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         MinHeight="150"
+                         FontFamily="Cascadia Code, Consolas, monospace"
+                         Background="{DynamicResource AppInputBrush}"
+                         BorderBrush="{DynamicResource AppBorderBrush}" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Base64 结果" FontSize="13" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                <TextBox Text="{Binding EncodedText}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         MinHeight="150"
+                         FontFamily="Cascadia Code, Consolas, monospace"
+                         Background="{DynamicResource AppInputBrush}"
+                         BorderBrush="{DynamicResource AppBorderBrush}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

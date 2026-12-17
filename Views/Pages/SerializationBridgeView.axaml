@@ -1,0 +1,99 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
+             xmlns:controls="using:DEV_TOOLS.Controls"
+             xmlns:icons="clr-namespace:DEV_TOOLS.Models"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DEV_TOOLS.Views.Pages.SerializationBridgeView"
+             x:DataType="pages:SerializationBridgeViewModel">
+    <Grid RowDefinitions="Auto,*" Margin="32,28" RowSpacing="16">
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="{Binding Title}"
+                       FontSize="26"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AppTextPrimaryBrush}" />
+            <TextBlock Text="{Binding Description}"
+                       FontSize="13"
+                       Foreground="{DynamicResource AppTextSecondaryBrush}" />
+        </StackPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <DockPanel Grid.Column="0">
+                <ComboBox HorizontalAlignment="Stretch"
+                          VerticalAlignment="Center"
+                          Margin="0,0,0,15"
+                          DockPanel.Dock="Top"
+                          ItemsSource="{Binding InputFormatKinds}"
+                          SelectedItem="{Binding InputFormatKind}"
+                          PlaceholderText="输入类型" />
+                <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="8">
+                    <RadioButton Content="文件输入"
+                                 HorizontalAlignment="Stretch"
+                                 IsChecked="{Binding IsInputFileMod}" />
+                    <RadioButton Content="文本输入"
+                                 HorizontalAlignment="Right"
+                                 IsChecked="{Binding !IsInputFileMod}" />
+                </UniformGrid>
+                <Grid ColumnDefinitions="*">
+                    <controls:CodeEditor Text="{Binding InputValue}"
+                                         Format="{Binding InputFormatKind}"
+                                         Diagnostic="{Binding InputDiagnostic}"
+                                         IsVisible="{Binding !IsInputFileMod}"
+                                         IsReadOnly="{Binding IsInputFileMod}" />
+                    <Button Command="{Binding OnSelectFile}"
+                            CommandParameter="{Binding $self}"
+                            IsVisible="{Binding IsInputFileMod}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center" >
+                        <Viewbox Stretch="Uniform">
+                            <PathIcon Data="{x:Static icons:AppIcons.OpenFile}" Width="24" Height="24" />
+                        </Viewbox>
+                        <!-- <PathIcon Data="{x:Static icons:AppIcons.OpenFile}" Width="24" Height="24"> -->
+                        <!--     <PathIcon.LayoutTransform> -->
+                        <!--         ~1~ 按 1.5 倍等比放大图标（也可绑定到 ViewModel 的缩放因子） @1@ -->
+                        <!--         <ScaleTransform ScaleX="1.5" ScaleY="1.5" /> -->
+                        <!--     </PathIcon.LayoutTransform> -->
+                        <!-- </PathIcon> -->
+                    </Button>
+                </Grid>
+            </DockPanel>
+            <DockPanel Grid.Column="1">
+                <ComboBox HorizontalAlignment="Stretch"
+                          VerticalAlignment="Center"
+                          Margin="0,0,0,15"
+                          DockPanel.Dock="Top"
+                          ItemsSource="{Binding OutputFormatKinds}"
+                          SelectedItem="{Binding OutputFormatKind}"
+                          PlaceholderText="输出类型" />
+                <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="8">
+                    <RadioButton Content="文件输出"
+                                 HorizontalAlignment="Stretch"
+                                 IsChecked="{Binding IsOutputFileMod}" />
+                    <RadioButton Content="文本输出"
+                                 HorizontalAlignment="Right"
+                                 IsChecked="{Binding !IsOutputFileMod}" />
+                </UniformGrid>
+                <Grid ColumnDefinitions="*">
+                    <controls:CodeEditor Text="{Binding OutputValue, Mode=OneWay}"
+                                         Format="{Binding OutputFormatKind}"
+                                         IsVisible="{Binding !IsOutputFileMod}"
+                                         IsReadOnly="True" />
+                    <Button Command="{Binding OnSelectOutputFile}"
+                            CommandParameter="{Binding $self}"
+                            IsVisible="{Binding IsOutputFileMod}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center">
+                        <Viewbox Stretch="Uniform">
+                            <PathIcon Data="{x:Static icons:AppIcons.Save}" Width="24" Height="24" />
+                        </Viewbox>
+                    </Button>
+                </Grid>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>

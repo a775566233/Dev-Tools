@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
+             x:Class="DEV_TOOLS.Views.Pages.JsonFormatterView"
+             x:DataType="pages:JsonFormatterViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="32,28" RowSpacing="16">
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="{Binding Title}"
+                       FontSize="26"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AppTextPrimaryBrush}" />
+            <TextBlock Text="{Binding Description}"
+                       FontSize="13"
+                       Foreground="{DynamicResource AppTextSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+            <Button Content="美化 JSON" Command="{Binding FormatJsonCommand}" />
+            <Button Content="压缩 JSON" Command="{Binding MinifyJsonCommand}" />
+            <TextBlock Text="{Binding StatusMessage}"
+                       VerticalAlignment="Center"
+                       FontSize="13"
+                       Foreground="{DynamicResource AppAccentBrush}" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <DockPanel Grid.Column="0">
+                <TextBlock DockPanel.Dock="Top" Text="输入 JSON" Margin="0,0,0,8" FontSize="13" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                <TextBox Text="{Binding InputJson}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         FontFamily="Cascadia Code, Consolas, monospace"
+                         Background="{DynamicResource AppInputBrush}"
+                         BorderBrush="{DynamicResource AppBorderBrush}" />
+            </DockPanel>
+
+            <DockPanel Grid.Column="1">
+                <TextBlock DockPanel.Dock="Top" Text="输出结果" Margin="0,0,0,8" FontSize="13" Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                <TextBox Text="{Binding OutputJson}"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         FontFamily="Cascadia Code, Consolas, monospace"
+                         Background="{DynamicResource AppInputBrush}"
+                         BorderBrush="{DynamicResource AppBorderBrush}" />
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>
