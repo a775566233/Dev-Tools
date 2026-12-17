@@ -1,0 +1,181 @@
+name: AOT Multi-Platform Build & Release
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "选择打包目标平台"
+        type: choice
+        required: true
+        default: "all"
+        options:
+          - all
+          - win-x64
+          - linux-x64
+          - linux-arm64
+          - osx-arm64
+          - osx-x64
+      version:
+        description: "自定义版本号（留空则自动使用 Tag 或 Commit SHA）"
+        type: string
+        required: false
+        default: ""
+      create_release:
+        description: "是否同时创建 GitHub Release（推送 v* 标签时会自动创建）"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT_PATH: "DEV TOOLS.csproj"
+  APP_NAME: "DevTools"
+  DOTNET_VERSION: "10.0.x"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  prepare:
+    name: Prepare Build Matrix
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      matrix: ${{ steps.meta.outputs.matrix }}
+    steps:
+      - name: Determine version and target matrix
+        id: meta
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            SHORT_SHA="${GITHUB_SHA::7}"
+            VERSION="0.0.0-${SHORT_SHA}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+          ALL_TARGETS='[
+            {"rid":"win-x64","os":"windows-latest","archive":"zip"},
+            {"rid":"linux-x64","os":"ubuntu-latest","archive":"tar.gz"},
+            {"rid":"linux-arm64","os":"ubuntu-24.04-arm","archive":"tar.gz"},
+            {"rid":"osx-arm64","os":"macos-latest","archive":"tar.gz"},
+            {"rid":"osx-x64","os":"macos-latest","archive":"tar.gz"}
+          ]'
+
+          SELECTED="${{ inputs.targets || 'all' }}"
+          if [ "$SELECTED" = "all" ]; then
+            MATRIX="$ALL_TARGETS"
+          else
+            MATRIX=$(echo "$ALL_TARGETS" | jq -c --arg rid "$SELECTED" '[.[] | select(.rid == $rid)]')
+          fi
+
+          echo "matrix={\"include\":${MATRIX}}" >> "$GITHUB_OUTPUT"
+
+  build-aot:
+    name: AOT Publish (${{ matrix.rid }})
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install Linux NativeAOT prerequisites
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang zlib1g-dev
+
+      - name: Restore dependencies
+        shell: bash
+        run: dotnet restore "${PROJECT_PATH}" -r "${{ matrix.rid }}"
+
+      - name: Publish NativeAOT (${{ matrix.rid }})
+        shell: bash
+        run: |
+          dotnet publish "${PROJECT_PATH}" \
+            -c Release \
+            -r "${{ matrix.rid }}" \
+            --no-restore \
+            -p:PublishAot=true \
+            -p:SelfContained=true \
+            -p:StripSymbols=true \
+            -p:DebugType=none \
+            -p:DebugSymbols=false \
+            -p:Version="${{ needs.prepare.outputs.version }}" \
+            -o "artifacts/publish/${{ matrix.rid }}"
+
+      - name: Package archive (Windows)
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "artifacts/dist" | Out-Null
+          $archivePath = "artifacts/dist/${{ env.APP_NAME }}-${{ needs.prepare.outputs.version }}-${{ matrix.rid }}.zip"
+          Compress-Archive -Path "artifacts/publish/${{ matrix.rid }}/*" -DestinationPath $archivePath -Force
+
+      - name: Package archive (Linux / macOS)
+        if: matrix.archive == 'tar.gz'
+        shell: bash
+        run: |
+          mkdir -p artifacts/dist
+          if [ -f "artifacts/publish/${{ matrix.rid }}/DEV TOOLS" ]; then
+            chmod +x "artifacts/publish/${{ matrix.rid }}/DEV TOOLS"
+          fi
+          ARCHIVE="artifacts/dist/${APP_NAME}-${{ needs.prepare.outputs.version }}-${{ matrix.rid }}.tar.gz"
+          tar -czf "$ARCHIVE" -C "artifacts/publish/${{ matrix.rid }}" .
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.APP_NAME }}-${{ matrix.rid }}
+          path: artifacts/dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Create GitHub Release
+    needs: [prepare, build-aot]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.create_release == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums
+        shell: bash
+        working-directory: release-files
+        run: sha256sum * > SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', needs.prepare.outputs.version) }}
+          name: "${{ env.APP_NAME }} v${{ needs.prepare.outputs.version }}"
+          generate_release_notes: true
+          files: release-files/*
