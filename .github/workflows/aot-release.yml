@@ -60,6 +60,8 @@ jobs:
         run: |
           if [ -n "${{ inputs.version }}" ]; then
             VERSION="${{ inputs.version }}"
+            VERSION="${VERSION#v}"
+            VERSION="${VERSION#V}"
           elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
           else
@@ -78,12 +80,12 @@ jobs:
 
           SELECTED="${{ inputs.targets || 'all' }}"
           if [ "$SELECTED" = "all" ]; then
-            MATRIX="$ALL_TARGETS"
+            MATRIX=$(printf '%s' "$ALL_TARGETS" | jq -c '{include: .}')
           else
-            MATRIX=$(echo "$ALL_TARGETS" | jq -c --arg rid "$SELECTED" '[.[] | select(.rid == $rid)]')
+            MATRIX=$(printf '%s' "$ALL_TARGETS" | jq -c --arg rid "$SELECTED" '{include: [.[] | select(.rid == $rid)]}')
           fi
 
-          echo "matrix={\"include\":${MATRIX}}" >> "$GITHUB_OUTPUT"
+          echo "matrix=${MATRIX}" >> "$GITHUB_OUTPUT"
 
   build-aot:
     name: AOT Publish (${{ matrix.rid }})
