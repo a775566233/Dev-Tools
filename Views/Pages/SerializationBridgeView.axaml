@@ -35,6 +35,23 @@
                                  HorizontalAlignment="Right"
                                  IsChecked="{Binding !IsInputFileMod}" />
                 </UniformGrid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8">
+                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                        <Viewbox Stretch="Uniform">
+                            <PathIcon Data="{x:Static icons:AppIcons.Copy}" />
+                        </Viewbox>
+                    </Button>
+                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                        <Viewbox Stretch="Uniform">
+                            <PathIcon Data="{x:Static icons:AppIcons.Paste}" />
+                        </Viewbox>
+                    </Button>
+                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                        <Viewbox Stretch="Uniform">
+                            <PathIcon Data="{x:Static icons:AppIcons.Refresh}" />
+                        </Viewbox>
+                    </Button>
+                </StackPanel>
                 <Grid ColumnDefinitions="*">
                     <controls:CodeEditor Text="{Binding InputValue}"
                                          Format="{Binding InputFormatKind}"
@@ -51,12 +68,6 @@
                         <Viewbox Stretch="Uniform">
                             <PathIcon Data="{x:Static icons:AppIcons.OpenFile}" Width="24" Height="24" />
                         </Viewbox>
-                        <!-- <PathIcon Data="{x:Static icons:AppIcons.OpenFile}" Width="24" Height="24"> -->
-                        <!--     <PathIcon.LayoutTransform> -->
-                        <!--         ~1~ 按 1.5 倍等比放大图标（也可绑定到 ViewModel 的缩放因子） @1@ -->
-                        <!--         <ScaleTransform ScaleX="1.5" ScaleY="1.5" /> -->
-                        <!--     </PathIcon.LayoutTransform> -->
-                        <!-- </PathIcon> -->
                     </Button>
                 </Grid>
             </DockPanel>
@@ -76,6 +87,13 @@
                                  HorizontalAlignment="Right"
                                  IsChecked="{Binding !IsOutputFileMod}" />
                 </UniformGrid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8">
+                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                        <Viewbox Stretch="Uniform">
+                            <PathIcon Data="{x:Static icons:AppIcons.Paste}" />
+                        </Viewbox>
+                    </Button>
+                </StackPanel>
                 <Grid ColumnDefinitions="*">
                     <controls:CodeEditor Text="{Binding OutputValue, Mode=OneWay}"
                                          Format="{Binding OutputFormatKind}"
