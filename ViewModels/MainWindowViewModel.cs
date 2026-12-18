@@ -111,7 +111,7 @@ public partial class MainWindowViewModel : ViewModelBase
             CreateTool("any_2_any_codec", "序列化转换", "数据序列化与标记格式转换", AppIcons.FileSwap, "转换类型工具",
                 () => new SerializationBridgeViewModel()),
             
-            CreateTool("timestamp", "时间戳", "Unix 时间戳与本地/UTC 日期时间互转", AppIcons.Clock, "转换类型工具",
+            CreateTool("timestamp", "时间戳", "时间戳转换工具", AppIcons.Clock, "转换类型工具",
                 () => new TimestampConverterViewModel()),
             CreateTool("number-base", "进制转换", "二进制、八进制、十进制与十六进制互转", AppIcons.Hash, "转换类型工具",
                 () => new PlaceholderToolViewModel("进制转换", "二进制、八进制、十进制与十六进制互转（示例占位页面，可按需实现）", AppIcons.Hash)));

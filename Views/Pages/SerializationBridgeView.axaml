@@ -36,17 +36,29 @@
                                  IsChecked="{Binding !IsInputFileMod}" />
                 </UniformGrid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8">
-                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                    <Button HorizontalAlignment="Right" 
+                            MaxWidth="45" 
+                            Height="45"
+                            Command="{Binding OnCopyInputValueAsync}"
+                            CommandParameter="{Binding $self}">
                         <Viewbox Stretch="Uniform">
                             <PathIcon Data="{x:Static icons:AppIcons.Copy}" />
                         </Viewbox>
                     </Button>
-                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                    <Button HorizontalAlignment="Right" 
+                            MaxWidth="45" 
+                            Height="45"
+                            Command="{Binding OnPasteInputValueAsync}"
+                            CommandParameter="{Binding $self}">
                         <Viewbox Stretch="Uniform">
                             <PathIcon Data="{x:Static icons:AppIcons.Paste}" />
                         </Viewbox>
                     </Button>
-                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                    <Button HorizontalAlignment="Right" 
+                            MaxWidth="45" 
+                            Height="45" 
+                            Command="{Binding OnClear}"
+                            CommandParameter="{Binding $self}">
                         <Viewbox Stretch="Uniform">
                             <PathIcon Data="{x:Static icons:AppIcons.Refresh}" />
                         </Viewbox>
@@ -88,7 +100,11 @@
                                  IsChecked="{Binding !IsOutputFileMod}" />
                 </UniformGrid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8">
-                    <Button HorizontalAlignment="Right" MaxWidth="45" Height="45">
+                    <Button Command="{Binding OnCopyOutputValueAsync}"
+                            CommandParameter="{Binding $self}"
+                            HorizontalAlignment="Right" 
+                            MaxWidth="45" 
+                            Height="45">
                         <Viewbox Stretch="Uniform">
                             <PathIcon Data="{x:Static icons:AppIcons.Paste}" />
                         </Viewbox>

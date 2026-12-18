@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -150,9 +151,55 @@ public partial class SerializationBridgeViewModel() : PageViewModelBase("数据�
         await FileUtil.WriteTextToFileAsync(pickSaveFileAsync, OutputValue ?? string.Empty);
     }
 
+    [RelayCommand]
+    public void OnClear(Control? anchor)
+    {
+        if (anchor == null)
+        {
+            return;
+        }
+        InputValue = string.Empty;
+    }
+
+    [RelayCommand]
+    public async Task OnCopyInputValueAsync(Control? anchor)
+    {
+        if (anchor == null)
+        {
+            return;
+        }
+        await ClipboardUtil.CopyTextAsync(anchor, InputValue);
+    }
+    
+    [RelayCommand]
+    public async Task OnCopyOutputValueAsync(Control? anchor)
+    {
+        if (anchor == null)
+        {
+            return;
+        }
+        await ClipboardUtil.CopyTextAsync(anchor, OutputValue);
+    }
+
+    [RelayCommand]
+    public async Task OnPasteInputValueAsync(Control? anchor)
+    {
+        if (anchor == null)
+        {
+            return;
+        }
+
+        var pasteTextAsync = await ClipboardUtil.PasteTextAsync(anchor);
+        if (pasteTextAsync == null)
+        {
+            return;
+        }
+        InputValue = pasteTextAsync;
+    }
+
     private void Convert()
     {
-        OutputValue = "";
+        OutputValue = string.Empty;
         InputDiagnostic = null;
 
         if (InputFormatKind == null || string.IsNullOrWhiteSpace(InputValue))

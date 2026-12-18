@@ -3,7 +3,26 @@
              xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
              x:Class="DEV_TOOLS.Views.Pages.TimestampConverterView"
              x:DataType="pages:TimestampConverterViewModel">
-
+    <Grid RowDefinitions="Auto,*" Margin="32,28" RowSpacing="16">
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="{Binding Title}"
+                       FontSize="26"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AppTextPrimaryBrush}" />
+            <TextBlock Text="{Binding Description}"
+                       FontSize="13"
+                       Foreground="{DynamicResource AppTextSecondaryBrush}" />
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1" Spacing="6">
+            <TextBlock Text="时区"/>
+            <ComboBox HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center" 
+                      ItemsSource="{Binding TimeZoneIds}"
+                      SelectedItem="{Binding SelectedTimeZoneId}"/>
+        </StackPanel>
+    </Grid>
+    <!--
     <ScrollViewer Padding="32,28">
         <StackPanel Spacing="20" MaxWidth="720" HorizontalAlignment="Left">
             <StackPanel Spacing="6">
@@ -54,4 +73,6 @@
             </Border>
         </StackPanel>
     </ScrollViewer>
+    -->
+    
 </UserControl>

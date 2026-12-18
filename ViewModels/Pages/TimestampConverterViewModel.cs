@@ -1,4 +1,6 @@
 using System;
+using System.Collections.ObjectModel;
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DEV_TOOLS.Models;
@@ -8,7 +10,7 @@ namespace DEV_TOOLS.ViewModels.Pages;
 public partial class TimestampConverterViewModel : PageViewModelBase
 {
     public TimestampConverterViewModel()
-        : base("时间戳转换", "在 Unix 时间戳与本地 / UTC 日期时间之间互相转换", AppIcons.Clock)
+        : base("时间戳转换", "时间戳转换工具 ", AppIcons.Clock)
     {
         SetNow();
     }
@@ -24,6 +26,14 @@ public partial class TimestampConverterViewModel : PageViewModelBase
 
     [ObservableProperty]
     private string _statusMessage = string.Empty;
+    
+    public ObservableCollection<string> TimeZoneIds { get; } = new(
+        TimeZoneInfo.GetSystemTimeZones()
+            .Select(tz => tz.Id)
+            .OrderBy(id => id, StringComparer.Ordinal));
+    
+    [ObservableProperty]
+    private string? _selectedTimeZoneId = TimeZoneInfo.Local.Id; // 默认选中当前系统时区
 
     [RelayCommand]
     private void SetNow()
