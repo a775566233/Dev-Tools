@@ -27,17 +27,17 @@
                           ItemsSource="{Binding InputFormatKinds}"
                           SelectedItem="{Binding InputFormatKind}"
                           PlaceholderText="输入类型" />
-                <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="8">
+                <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,4">
                     <RadioButton Content="文件输入"
-                                 HorizontalAlignment="Stretch"
+                                 Margin="0,0,16,4"
                                  IsChecked="{Binding IsInputFileMod}" />
                     <RadioButton Content="文本输入"
-                                 HorizontalAlignment="Right"
+                                 Margin="0,0,0,4"
                                  IsChecked="{Binding !IsInputFileMod}" />
-                </UniformGrid>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8">
-                    <Button HorizontalAlignment="Right" 
-                            MaxWidth="45" 
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8,4">
+                    <Button Margin="4,0,0,4"
+                            MaxWidth="45"
                             Height="45"
                             Command="{Binding OnCopyInputValueAsync}"
                             CommandParameter="{Binding $self}">
@@ -45,8 +45,8 @@
                             <PathIcon Data="{x:Static icons:AppIcons.Copy}" />
                         </Viewbox>
                     </Button>
-                    <Button HorizontalAlignment="Right" 
-                            MaxWidth="45" 
+                    <Button Margin="4,0,0,4"
+                            MaxWidth="45"
                             Height="45"
                             Command="{Binding OnPasteInputValueAsync}"
                             CommandParameter="{Binding $self}">
@@ -54,16 +54,16 @@
                             <PathIcon Data="{x:Static icons:AppIcons.Paste}" />
                         </Viewbox>
                     </Button>
-                    <Button HorizontalAlignment="Right" 
-                            MaxWidth="45" 
-                            Height="45" 
+                    <Button Margin="4,0,0,4"
+                            MaxWidth="45"
+                            Height="45"
                             Command="{Binding OnClear}"
                             CommandParameter="{Binding $self}">
                         <Viewbox Stretch="Uniform">
                             <PathIcon Data="{x:Static icons:AppIcons.Refresh}" />
                         </Viewbox>
                     </Button>
-                </StackPanel>
+                </WrapPanel>
                 <Grid ColumnDefinitions="*">
                     <controls:CodeEditor Text="{Binding InputValue}"
                                          Format="{Binding InputFormatKind}"
@@ -91,25 +91,25 @@
                           ItemsSource="{Binding OutputFormatKinds}"
                           SelectedItem="{Binding OutputFormatKind}"
                           PlaceholderText="输出类型" />
-                <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="8">
+                <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,4">
                     <RadioButton Content="文件输出"
-                                 HorizontalAlignment="Stretch"
+                                 Margin="0,0,16,4"
                                  IsChecked="{Binding IsOutputFileMod}" />
                     <RadioButton Content="文本输出"
-                                 HorizontalAlignment="Right"
+                                 Margin="0,0,0,4"
                                  IsChecked="{Binding !IsOutputFileMod}" />
-                </UniformGrid>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8">
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Top" Margin="8,4">
                     <Button Command="{Binding OnCopyOutputValueAsync}"
                             CommandParameter="{Binding $self}"
-                            HorizontalAlignment="Right" 
-                            MaxWidth="45" 
+                            Margin="4,0,0,4"
+                            MaxWidth="45"
                             Height="45">
                         <Viewbox Stretch="Uniform">
                             <PathIcon Data="{x:Static icons:AppIcons.Paste}" />
                         </Viewbox>
                     </Button>
-                </StackPanel>
+                </WrapPanel>
                 <Grid ColumnDefinitions="*">
                     <controls:CodeEditor Text="{Binding OutputValue, Mode=OneWay}"
                                          Format="{Binding OutputFormatKind}"

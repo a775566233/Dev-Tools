@@ -12,9 +12,11 @@
         Title="DevTools"
         Width="1180"
         Height="760"
-        MinWidth="820"
+        MinWidth="460"
         MinHeight="560"
-        Background="{DynamicResource AppSidebarBrush}">
+        TransparencyLevelHint="Mica,AcrylicBlur,None"
+        TransparencyBackgroundFallback="{DynamicResource AppSidebarBrush}"
+        Background="Transparent">
 
     <Design.DataContext>
         <vm:MainWindowViewModel />
@@ -24,7 +26,7 @@
         <!-- 左侧可收缩导航栏 -->
         <Border Grid.Column="0"
                 Width="{Binding PaneWidth}"
-                Background="{DynamicResource AppSidebarBrush}"
+                Background="Transparent"
                 ClipToBounds="True">
             <Border.Transitions>
                 <Transitions>
@@ -156,18 +158,23 @@
                                                        TextTrimming="CharacterEllipsis"
                                                        IsVisible="{Binding #RootWindow.((vm:MainWindowViewModel)DataContext).IsPaneOpen, FallbackValue=True}" />
 
-                                            <PathIcon Grid.Column="2"
-                                                      Data="{x:Static models:AppIcons.ChevronDown}"
-                                                      Width="12"
-                                                      Height="12"
-                                                      Margin="0,0,2,0"
-                                                      Foreground="{DynamicResource AppTextSecondaryBrush}"
-                                                      IsVisible="{Binding #RootWindow.((vm:MainWindowViewModel)DataContext).IsPaneOpen, FallbackValue=True}"
-                                                      RenderTransformOrigin="0.5,0.5">
-                                                <PathIcon.RenderTransform>
+                                            <Border Grid.Column="2"
+                                                    Width="12"
+                                                    Height="12"
+                                                    Margin="0,0,2,0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    IsVisible="{Binding #RootWindow.((vm:MainWindowViewModel)DataContext).IsPaneOpen, FallbackValue=True}"
+                                                    RenderTransformOrigin="50%,50%">
+                                                <Border.RenderTransform>
                                                     <RotateTransform Angle="{Binding ChevronAngle}" />
-                                                </PathIcon.RenderTransform>
-                                            </PathIcon>
+                                                </Border.RenderTransform>
+                                                <Path Data="{x:Static models:AppIcons.ChevronDown}"
+                                                      Fill="{DynamicResource AppTextSecondaryBrush}"
+                                                      Stretch="Uniform"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                            </Border>
                                         </Grid>
                                     </Button>
 
@@ -256,7 +263,7 @@
         <!-- 右侧页面内容区 -->
         <Border Grid.Column="1"
                 Margin="0,8,0,0"
-                Background="{DynamicResource AppContentBrush}"
+                Background="{DynamicResource AppContentGlassBrush}"
                 BorderBrush="{DynamicResource AppBorderBrush}"
                 BorderThickness="1,1,0,0"
                 CornerRadius="10,0,0,0"

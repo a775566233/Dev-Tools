@@ -1,31 +1,41 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:pages="using:DEV_TOOLS.ViewModels.Pages"
+             xmlns:icons="clr-namespace:DEV_TOOLS.Models"
+             xmlns:converters="using:DEV_TOOLS.Converters"
              x:Class="DEV_TOOLS.Views.Pages.TimestampConverterView"
              x:DataType="pages:TimestampConverterViewModel">
-    <Grid RowDefinitions="Auto,*" Margin="32,28" RowSpacing="16">
-        <StackPanel Grid.Row="0" Spacing="6">
-            <TextBlock Text="{Binding Title}"
-                       FontSize="26"
-                       FontWeight="SemiBold"
-                       Foreground="{DynamicResource AppTextPrimaryBrush}" />
-            <TextBlock Text="{Binding Description}"
-                       FontSize="13"
-                       Foreground="{DynamicResource AppTextSecondaryBrush}" />
-        </StackPanel>
-        
-        <StackPanel Grid.Row="1" Spacing="6">
-            <TextBlock Text="时区"/>
-            <ComboBox HorizontalAlignment="Stretch"
-                      VerticalAlignment="Center" 
-                      ItemsSource="{Binding TimeZoneIds}"
-                      SelectedItem="{Binding SelectedTimeZoneId}"/>
-        </StackPanel>
-    </Grid>
-    <!--
-    <ScrollViewer Padding="32,28">
-        <StackPanel Spacing="20" MaxWidth="720" HorizontalAlignment="Left">
-            <StackPanel Spacing="6">
+    
+    <!-- 注意：ContainerQuery 必须写在被监听容器的“祖先”节点的 Styles 中 -->
+    <UserControl.Styles>
+        <!-- 默认宽屏：7 列（1 行 7 个） -->
+        <Style Selector="UniformGrid.date-grid">
+            <Setter Property="Columns" Value="7" />
+        </Style>
+
+        <Style Selector="UniformGrid.date-grid NumericUpDown">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="MinWidth" Value="0" />
+        </Style>
+
+        <!-- 中等宽度：切换为 3 列（2 行 3 个，对应图 2 效果） -->
+        <ContainerQuery Name="DateTimeBox" Query="max-width:800">
+            <Style Selector="UniformGrid.date-grid">
+                <Setter Property="Columns" Value="3" />
+            </Style>
+        </ContainerQuery>
+
+        <!-- 更窄时（可选）：切换为 2 列（3 行 2 个） -->
+        <ContainerQuery Name="DateTimeBox" Query="max-width:420">
+            <Style Selector="UniformGrid.date-grid">
+                <Setter Property="Columns" Value="2" />
+            </Style>
+        </ContainerQuery>
+    </UserControl.Styles>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <Grid RowDefinitions="Auto Auto Auto Auto Auto" Margin="32,28" RowSpacing="16">
+            <StackPanel Grid.Row="0" Spacing="6">
                 <TextBlock Text="{Binding Title}"
                            FontSize="26"
                            FontWeight="SemiBold"
@@ -34,45 +44,174 @@
                            FontSize="13"
                            Foreground="{DynamicResource AppTextSecondaryBrush}" />
             </StackPanel>
-
-            <Border Background="{DynamicResource AppCardBrush}"
-                    BorderBrush="{DynamicResource AppBorderBrush}"
+            
+            <StackPanel Grid.Row="1" Spacing="6">
+                <TextBlock Text="时区"/>
+                <ComboBox HorizontalAlignment="Stretch"
+                          VerticalAlignment="Center" 
+                          ItemsSource="{Binding TimeZoneIds}"
+                          SelectedItem="{Binding SelectedTimeZoneId}"/>
+            </StackPanel>
+            <Border Grid.Row="2" 
+                    Background="{DynamicResource AppCardBackgroundBrush}"
+                    BorderBrush="{DynamicResource AppCardBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="20">
-                <StackPanel Spacing="16">
-                    <StackPanel Spacing="8">
-                        <TextBlock Text="Unix 时间戳（秒 / 毫秒）"
-                                   FontSize="13"
-                                   Foreground="{DynamicResource AppTextSecondaryBrush}" />
-                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-                            <TextBox Grid.Column="0"
-                                     Text="{Binding UnixSecondsText}"
-                                     Background="{DynamicResource AppInputBrush}"
-                                     BorderBrush="{DynamicResource AppBorderBrush}" />
-                            <Button Grid.Column="1" Content="转换" Command="{Binding ConvertFromUnixCommand}" />
-                            <Button Grid.Column="2" Content="当前时间" Command="{Binding SetNowCommand}" />
-                        </Grid>
-                    </StackPanel>
-
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
-                        <StackPanel Grid.Column="0" Spacing="6">
-                            <TextBlock Text="本地时间" FontSize="12" Foreground="{DynamicResource AppTextSecondaryBrush}" />
-                            <TextBox Text="{Binding LocalTimeText}" IsReadOnly="True" Background="{DynamicResource AppInputBrush}" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="1" Spacing="6">
-                            <TextBlock Text="UTC 时间" FontSize="12" Foreground="{DynamicResource AppTextSecondaryBrush}" />
-                            <TextBox Text="{Binding UtcTimeText}" IsReadOnly="True" Background="{DynamicResource AppInputBrush}" />
-                        </StackPanel>
-                    </Grid>
-
-                    <TextBlock Text="{Binding StatusMessage}"
-                               FontSize="12"
-                               Foreground="{DynamicResource AppAccentBrush}" />
-                </StackPanel>
+                    CornerRadius="10"
+                    Padding="16,12"
+                    BoxShadow="0 2 8 0 #14000000">
+                <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <!--是否启用夏令时-->
+                    <SelectableTextBlock Grid.Row="0" Grid.Column="0"
+                                         TextWrapping="Wrap"
+                                         Text="{Binding DisplayIsEnableDaylightSavingTime}"/>
+                    <!--当前时区是否处于夏令时-->
+                    <SelectableTextBlock Grid.Row="0" Grid.Column="1"
+                                         TextWrapping="Wrap"
+                                         Text="{Binding DisplayInDaylightSavingTime}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="偏移量" TextWrapping="Wrap"/>
+                    <SelectableTextBlock Grid.Row="1" Grid.Column="1"
+                                         TextWrapping="Wrap"
+                                         Text="{Binding CurrentOffset}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="计时周期Ticks" TextWrapping="Wrap"/>
+                    <SelectableTextBlock Grid.Row="1" Grid.Column="3"
+                                         TextWrapping="Wrap"
+                                         Text="{Binding CurrentTicks}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="当地日期和时间" TextWrapping="Wrap"/>
+                    <SelectableTextBlock Grid.Row="2" Grid.Column="1"
+                                         TextWrapping="Wrap"
+                                         Text="{Binding DisplayCurrentDateTimeOffset}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="世界标准时间（UTC）" TextWrapping="Wrap"/>
+                    <SelectableTextBlock Grid.Row="2" Grid.Column="3"
+                                         TextWrapping="Wrap"
+                                         Text="{Binding DisplayCurrentUtcDateTimeOffset}"/>
+                </Grid>
             </Border>
-        </StackPanel>
+            <WrapPanel Grid.Row="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,12,8" VerticalAlignment="Center">
+                    <TextBlock Text="格式"
+                               FontSize="{Binding #FormatterComboBox.FontSize}"
+                               FontFamily="{Binding #FormatterComboBox.FontFamily}"
+                               FontWeight="{Binding #FormatterComboBox.FontWeight}"
+                               VerticalAlignment="Center" />
+                    <ComboBox x:Name="FormatterComboBox"
+                              ItemsSource="{Binding FormatterOptions}"
+                              SelectedItem="{Binding SelectedFormatter}"
+                              VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,12,8" VerticalAlignment="Center">
+                    <TextBlock Text="精度"
+                               FontSize="{Binding #PrecisionComboBox.FontSize}"
+                               FontFamily="{Binding #PrecisionComboBox.FontFamily}"
+                               FontWeight="{Binding #PrecisionComboBox.FontWeight}"
+                               VerticalAlignment="Center" />
+                    <ComboBox x:Name="PrecisionComboBox"
+                              ItemsSource="{Binding TimeBucketOptions}"
+                              SelectedItem="{Binding SelectedTimeBucket}"
+                              VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Command="{Binding SetLocalNow}"
+                        Height="32"
+                        Margin="0,0,8,8"
+                        VerticalAlignment="Center"
+                        Content="同步当前本地日期和时间"/>
+                <ToggleSwitch IsChecked="{Binding IsTimeSyncEnabled}"
+                              OnContent="开启时间同步"
+                              OffContent="关闭时间同步"
+                              Margin="0,0,8,8"
+                              VerticalAlignment="Center"/>
+            </WrapPanel>
+            <StackPanel Grid.Row="4">
+                <TextBlock Text="时间戳" Margin="0 0 0 10 " />
+                <TextBox  AcceptsReturn="False"
+                          TextWrapping="NoWrap"
+                          Text="{Binding CurrentTimestamp, Converter={x:Static converters:NullableTimestampConverter.Instance}}"/>
+                <WrapPanel HorizontalAlignment="Right" Margin="0 10 0 0">
+                    <Button Height="32"
+                            Padding="8,0"
+                            Margin="0,0,8,8"
+                            Command="{Binding OnCopyInputValueAsync}"
+                            CommandParameter="{Binding $self}"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6"
+                                    VerticalAlignment="Center">
+                            <Viewbox Width="16" Height="16" Stretch="Uniform">
+                                <PathIcon Data="{x:Static icons:AppIcons.Copy}" />
+                            </Viewbox>
+                            <TextBlock Text="复制" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Height="32"
+                            Padding="8,0"
+                            Margin="0,0,0,8"
+                            Command="{Binding OnPasteInputValueAsync}"
+                            CommandParameter="{Binding $self}"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6"
+                                    VerticalAlignment="Center">
+                            <Viewbox Width="16" Height="16" Stretch="Uniform">
+                                <PathIcon Data="{x:Static icons:AppIcons.Paste}" />
+                            </Viewbox>
+                            <TextBlock Text="粘贴" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+                <!-- 声明响应式容器 -->
+                <Border Container.Name="DateTimeBox"
+                        Container.Sizing="Width"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,8,0,0"
+                        Padding="0">
+                    <!-- UniformGrid 负责等宽均分；Rows="0" 表示行数自动计算 -->
+                    <UniformGrid Classes="date-grid"
+                                 HorizontalAlignment="Stretch"
+                                 Rows="0"
+                                 ColumnSpacing="12"
+                                 RowSpacing="16">
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="年" />
+                            <NumericUpDown Value="{Binding DateParts.Year}" Minimum="1" Maximum="9999" FormatString="0" ParsingNumberStyle="Integer" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="月" />
+                            <NumericUpDown Value="{Binding DateParts.Month}" Minimum="1" Maximum="12" FormatString="0" ParsingNumberStyle="Integer" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="日" />
+                            <NumericUpDown Value="{Binding DateParts.Day}" Minimum="1" Maximum="{Binding DateParts.MaxDay}" FormatString="0" ParsingNumberStyle="Integer" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="小时（24小时制）" />
+                            <NumericUpDown Value="{Binding DateParts.Hour}" Minimum="0" Maximum="23" FormatString="0" ParsingNumberStyle="Integer" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="分" />
+                            <NumericUpDown Value="{Binding DateParts.Minute}" Minimum="0" Maximum="59" FormatString="0" ParsingNumberStyle="Integer" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="秒" />
+                            <NumericUpDown Value="{Binding DateParts.Second}" Minimum="0" Maximum="59" FormatString="0" ParsingNumberStyle="Integer" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="毫秒" />
+                            <NumericUpDown Value="{Binding DateParts.Millisecond}" Minimum="0" Maximum="999" FormatString="0" ParsingNumberStyle="Integer" />
+                        </StackPanel>
+                    </UniformGrid>
+                </Border>
+                
+            </StackPanel>
+        </Grid>
     </ScrollViewer>
-    -->
     
 </UserControl>
+
+
+

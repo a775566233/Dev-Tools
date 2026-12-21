@@ -11,8 +11,11 @@ namespace DEV_TOOLS.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
+    private const double SidebarCollapseThreshold = 760;
+
     private readonly Dictionary<string, PageViewModelBase> _pageCache = new();
     private readonly List<NavigationItemViewModel> _allLeafItems = new();
+    private bool _autoCollapsedByWindow;
 
     public MainWindowViewModel()
     {
@@ -102,7 +105,25 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private void TogglePane()
     {
+        _autoCollapsedByWindow = false;
         IsPaneOpen = !IsPaneOpen;
+    }
+
+    public void UpdateResponsivePane(double windowWidth)
+    {
+        if (windowWidth < SidebarCollapseThreshold)
+        {
+            if (IsPaneOpen)
+            {
+                _autoCollapsedByWindow = true;
+                IsPaneOpen = false;
+            }
+        }
+        else if (_autoCollapsedByWindow)
+        {
+            _autoCollapsedByWindow = false;
+            IsPaneOpen = true;
+        }
     }
 
     private void BuildMenuTree()
@@ -168,6 +189,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             if (!IsPaneOpen)
             {
+                _autoCollapsedByWindow = false;
                 IsPaneOpen = true;
                 item.IsExpanded = true;
             }

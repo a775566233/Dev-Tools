@@ -16,14 +16,16 @@
                            Foreground="{DynamicResource AppTextSecondaryBrush}" />
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" Spacing="10">
-                <Button Content="编码为 Base64 ↓" Command="{Binding EncodeCommand}" />
-                <Button Content="解码为明文 ↑" Command="{Binding DecodeCommand}" />
+            <WrapPanel Orientation="Horizontal">
+                <Button Content="编码为 Base64 ↓" Command="{Binding EncodeCommand}" Margin="0,0,10,8" />
+                <Button Content="解码为明文 ↑" Command="{Binding DecodeCommand}" Margin="0,0,10,8" />
                 <TextBlock Text="{Binding ErrorMessage}"
                            VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,8"
                            Foreground="#F87171"
                            FontSize="13" />
-            </StackPanel>
+            </WrapPanel>
 
             <StackPanel Spacing="8">
                 <TextBlock Text="原始文本" FontSize="13" Foreground="{DynamicResource AppTextSecondaryBrush}" />

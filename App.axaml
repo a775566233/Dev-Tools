@@ -3,7 +3,7 @@
              xmlns:pagesVm="using:DEV_TOOLS.ViewModels.Pages"
              xmlns:pagesView="using:DEV_TOOLS.Views.Pages"
              x:Class="DEV_TOOLS.App"
-             RequestedThemeVariant="Dark">
+             RequestedThemeVariant="Default">
 
     <Application.Resources>
         <ResourceDictionary>
@@ -11,6 +11,7 @@
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="AppSidebarBrush" Color="#1B1F28" />
                     <SolidColorBrush x:Key="AppContentBrush" Color="#242832" />
+                    <SolidColorBrush x:Key="AppContentGlassBrush" Color="#BF242832" />
                     <SolidColorBrush x:Key="AppCardBrush" Color="#2C313D" />
                     <SolidColorBrush x:Key="AppCardHoverBrush" Color="#343A49" />
                     <SolidColorBrush x:Key="AppBorderBrush" Color="#343946" />
@@ -24,6 +25,7 @@
                 <ResourceDictionary x:Key="Light">
                     <SolidColorBrush x:Key="AppSidebarBrush" Color="#F3F5F9" />
                     <SolidColorBrush x:Key="AppContentBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AppContentGlassBrush" Color="#BFFFFFFF" />
                     <SolidColorBrush x:Key="AppCardBrush" Color="#F7F8FA" />
                     <SolidColorBrush x:Key="AppCardHoverBrush" Color="#ECEFF5" />
                     <SolidColorBrush x:Key="AppBorderBrush" Color="#E2E6EE" />
